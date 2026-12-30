@@ -1,6 +1,9 @@
 <script lang="ts">
 	interface Props {
+		/** Full retention window, used as the progress-bar denominator. */
 		totalSeconds?: number;
+		/** Time actually left. Defaults to totalSeconds so existing callers are unaffected. */
+		remainingSeconds?: number;
 		class?: string;
 	}
 
@@ -8,7 +11,7 @@
 
 	let total = $derived(props.totalSeconds ?? 3600);
 	let className = $derived(props.class ?? '');
-	let remaining = $state(props.totalSeconds ?? 3600);
+	let remaining = $state(props.remainingSeconds ?? props.totalSeconds ?? 3600);
 
 	$effect(() => {
 		const interval = setInterval(() => {
