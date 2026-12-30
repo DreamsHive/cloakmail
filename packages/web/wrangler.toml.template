@@ -12,6 +12,7 @@ binding = "ASSETS"
 [vars]
 PUBLIC_APP_NAME = "{{APP_NAME}}"
 PUBLIC_EMAIL_DOMAIN = "{{DOMAIN}}"
+PUBLIC_EMAIL_TTL_SECONDS = "{{EMAIL_TTL_SECONDS}}"
 # PUBLIC_API_URL omitted on purpose: client-side fetches use same-origin /api/*
 # which the hooks.server.ts proxy forwards to the API Worker via service binding.
 

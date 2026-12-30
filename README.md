@@ -77,7 +77,7 @@ The web UI will be available at `http://localhost:5173` and the API at `http://l
 |---|---|---|
 | `DOMAIN` | `localhost` | Email domain for receiving mail |
 | `APP_NAME` | `CloakMail` | App name displayed in the UI |
-| `EMAIL_TTL_SECONDS` | `86400` | Time before emails auto-delete |
+| `EMAIL_TTL_SECONDS` | `86400` | Time before emails auto-delete. Also surfaced to the UI as `PUBLIC_EMAIL_TTL_SECONDS` so the inbox countdown matches it. |
 | `SMTP_PORT` | `25` | SMTP server port |
 | `API_PORT` | `3000` | REST API port |
 | `API_URL` | `http://server:3000` | Overrides `PUBLIC_API_URL` for the web container — useful for split deployments or reverse-proxy setups |

@@ -9,7 +9,7 @@ services:
       - REDIS_URL=redis://redis:6379
       - SMTP_PORT=25
       - API_PORT=3000
-      - EMAIL_TTL_SECONDS=86400
+      - EMAIL_TTL_SECONDS=${EMAIL_TTL_SECONDS:-86400}
       - DOMAIN=${DOMAIN:-localhost}
     depends_on:
       - redis
@@ -24,6 +24,7 @@ services:
       - PUBLIC_API_URL=${API_URL:-http://server:3000}
       - PUBLIC_APP_NAME=${APP_NAME:-CloakMail}
       - PUBLIC_EMAIL_DOMAIN=${DOMAIN:-localhost}
+      - PUBLIC_EMAIL_TTL_SECONDS=${EMAIL_TTL_SECONDS:-86400}
       - PORT=5173
     depends_on:
       - server
